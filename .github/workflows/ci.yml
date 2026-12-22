@@ -27,13 +27,13 @@ jobs:
         run: |
 
           go test -json -coverprofile=coverage.out -covermode=atomic ./...
-          go tool cover -func=coverage.out > covarage.txt
+          go tool cover -func=coverage.out > coverage.txt
 
           echo "## Отчет о покрытии кода GO" >> $GITHUB_STEP_SUMMARY
-          echo "```" >> $GITHUB_STEP_SUMMARY
+          echo '```'' >> $GITHUB_STEP_SUMMARY
           cat coverage.txt >> $GITHUB_STEP_SUMMARY 
-          echo "```" >> $GITHUB_STEP_SUMMARY
-          
+          echo '```'' >> $GITHUB_STEP_SUMMARY
+
           go test -v ./... 2>&1 | go-junit-report > test-results.xml
 
       - name: Отчет о тестировании бэкенда
