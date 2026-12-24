@@ -131,4 +131,10 @@ jobs:
       - name: Запуск приложения
         run: |
           docker compose up --build -d 
-          npx wait-port http://localhost:8081/api/health -t 50000
+          npx wait-port http://localhost:8081/api/health -t 30000
+
+      - name: Запуск тестов api
+        working-directory: ./tests-api
+        run: |
+          npm ci
+          npx playwright test
