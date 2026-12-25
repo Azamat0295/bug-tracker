@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v5
 
       - name: Установка go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v6
         with: 
           go-version: "1.21"
           cache-dependency-path: bugtracker-backend/go.sum
@@ -48,7 +48,7 @@ jobs:
           go test -v ./... 2>&1 | go-junit-report > test-results.xml
 
       - name: Отчет о тестировании бэкенда
-        uses: dorny/test-reporter@v1
+        uses: dorny/test-reporter@v3
         if: always()
         with:
           name: Отчет о тестировании бэкенда
@@ -87,7 +87,7 @@ jobs:
           echo "EOF" >> $GITHUB_OUTPUT
 
       - name: Отчет о тестировании
-        uses: dorny/test-reporter@v2
+        uses: dorny/test-reporter@v3
         if: always()
         with:
           name: Отчет о фронтенд тестировании
@@ -144,7 +144,7 @@ jobs:
 
       - name: Загрузка результатов тестирования api
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: api-test-results
           path: ./tests-api/test-results/
@@ -152,14 +152,14 @@ jobs:
 
       - name: Загрузка отчета playwright тестирования api
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: api-test-playwright-report
           path: ./tests-api/playwright-report/
           retention-days: 30
 
       - name: Публикование результата тестирования api
-        uses: dorny/test-reporter@v2
+        uses: dorny/test-reporter@v3
         if: always()
         with:
           name: API Tests report
