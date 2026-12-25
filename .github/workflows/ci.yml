@@ -138,3 +138,22 @@ jobs:
         run: |
           npm ci
           npx playwright test
+
+      - name: Отключение приложения
+        run: docker compose down 
+
+      - name: Загрузка результатов тестирования api
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: api-test-results
+          path: ./tests-api/test-results/
+          retention-days: 30
+
+      - name: Загрузка отчета playwright тестирования api
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: api-test-playwright-report
+          path: ./tests-api/playwright-report/
+          retention-days: 30  
