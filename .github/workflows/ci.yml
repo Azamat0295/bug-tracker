@@ -191,6 +191,22 @@ jobs:
           path: ./tests-e2e/playwright-report/
           retention-days: 30
 
+      - name: Зaгрузка json отчета о нагрузочном тестировании
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: performance-raw-results
+          path: ./tests-perf/summary.json
+          retention-days: 
+          
+      - name: Зaгрузка html отчета о нагрузочном тестировании
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: performance-results
+          path: ./tests-perf/perf-results.html
+          retention-days: 30
+
       - name: Публикование результата тестирования api
         uses: dorny/test-reporter@v3
         if: always()
