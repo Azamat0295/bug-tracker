@@ -166,10 +166,34 @@ jobs:
           path: ./tests-api/playwright-report/
           retention-days: 30
 
+      - name: Загрузка результата E2E тестов
+        if: always()
+        uses: actions/upload-artifact@v6
+        with: 
+          name: e2e test-results
+          path: ./tests-e2e/test-results
+          retention-days: 30
+
+      - name: Загрузка отчета playwright тестирования e2e
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: e2e-test-playwright-report
+          path: ./tests-e2e/playwright-report/
+          retention-days: 30
+
       - name: Публикование результата тестирования api
         uses: dorny/test-reporter@v3
         if: always()
         with:
           name: API Tests report
           path: ./tests-api/test-results/*.xml
+          reporter: jest-junit
+
+      - name: Публикование результата тестирования e2e
+        uses: dorny/test-reporter@v3
+        if: always()
+        with:
+          name: E2E Tests report
+          path: ./tests-e2e/test-results/*.xml
           reporter: jest-junit
