@@ -55,7 +55,6 @@ jobs:
           path: bugtracker-backend/test-results.xml
           reporter: jest-junit
 
-
   unit-tests-frontend:
     runs-on: ubuntu-latest
     outputs:
@@ -121,7 +120,7 @@ jobs:
             ${{ needs.unit-tests-frontend.outputs.coverage }}
             ```
 
-  api-tests:
+  api-e2e-tests:
     needs: [unit-tests-backend, unit-tests-frontend]
     runs-on: ubuntu-latest
     steps:
@@ -137,7 +136,16 @@ jobs:
         working-directory: ./tests-api
         run: |
           npm ci
+          npx playwright install
           npx playwright test
+
+      - name: Запуск E2E тесты
+        working-directory: ./tests-e2e
+        env:
+          CI: "1"
+        run: |
+          npm ci
+          npx playwright test  
 
       - name: Отключение приложения
         run: docker compose down 
