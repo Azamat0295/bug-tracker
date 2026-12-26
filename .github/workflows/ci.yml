@@ -196,7 +196,7 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: performance-raw-results
-          path: ./tests-perf/summary.json
+          path: summary.json
           retention-days: 
           
       - name: Зaгрузка html отчета о нагрузочном тестировании
@@ -204,7 +204,7 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: performance-results
-          path: ./tests-perf/perf-results.html
+          path: perf-results.html
           retention-days: 30
 
       - name: Публикование результата тестирования api
